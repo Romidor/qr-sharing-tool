@@ -1,13 +1,5 @@
 package ports
 
-import (
-	"errors"
-	"fmt"
-	"github.com/tailscale/wf"
-	"golang.org/x/sys/windows"
-	"os"
-)
-
 func ConfigureWindowsFirewall(port int) error {
 	//cmd := exec.Command("netsh", "advfirewall", "firewall", "add", "rule", "name=\"MyGoAppPort\"", "dir=in", "protocol=TCP", "localport=8080", "action=allow")
 	//cmd1 := exec.Command("netsh", "advfirewall firewall set rule group=\"Network Discovery\" new enable=Yes")
@@ -20,7 +12,7 @@ func ConfigureWindowsFirewall(port int) error {
 const FILEWALL_RULE_NAME = "share1BOOB"
 
 func AddWFRule() error {
-	fmt.Println("Adding WF Rule")
+	/*fmt.Println("Adding WF Rule")
 	session, err := wf.New(&wf.Options{
 		Name:    FILEWALL_RULE_NAME,
 		Dynamic: false,
@@ -53,11 +45,12 @@ func AddWFRule() error {
 	if err != nil {
 		return err
 	}
-	return nil
+	return nil*/
+	panic("Not implemented")
 }
 
 func RemoveWFRule() error {
-	fmt.Println("Removing WF Rule")
+	/*fmt.Println("Removing WF Rule")
 	session, err := wf.New(&wf.Options{
 		Name:    FILEWALL_RULE_NAME + "_remove",
 		Dynamic: false,
@@ -80,5 +73,6 @@ func RemoveWFRule() error {
 			fmt.Printf("Removed firewall rule %s\n", rule.Name)
 		}
 	}
-	return nil
+	return nil*/
+	panic("Not implemented")
 }
