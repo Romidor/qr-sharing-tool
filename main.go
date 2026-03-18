@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"share-file/handler"
@@ -28,6 +29,7 @@ func main() {
 	ipAddr, err := ipaddr.GetMachineIPAddress()
 	if err != nil {
 		fmt.Println("failed to get host machine's ip address:", err)
+		return
 	}
 
 	listenAddr := net.JoinHostPort(ipAddr.String(), "18008")
@@ -53,9 +55,13 @@ func main() {
 		stop()
 	}()
 
-	downloadLink := srv.Addr + "/" + shortPath
-	fmt.Printf("download link: %s\n", downloadLink)
-	qr.PrintAsQRCode("http://" + downloadLink)
+	downloadUrl, err := url.JoinPath("http://"+listenAddr, shortPath)
+	if err != nil {
+		fmt.Println("failed to join download url:", err)
+		return
+	}
+	fmt.Printf("download link: %s\n", downloadUrl)
+	qr.PrintAsQRCode(downloadUrl)
 	err = srv.ListenAndServe()
 	if err != nil && !errors.Is(err, http.ErrServerClosed) {
 		fmt.Printf("failed to start server: %v\n", err)
