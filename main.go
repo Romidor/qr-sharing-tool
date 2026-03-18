@@ -34,8 +34,10 @@ func main() {
 
 	listenAddr := net.JoinHostPort(ipAddr.String(), "18008")
 	srv := http.Server{
-		Addr:    listenAddr,
-		Handler: handler.CreateHandler(fileToShare, shortPath),
+		Addr:         listenAddr,
+		Handler:      handler.CreateHandler(fileToShare, shortPath),
+		ReadTimeout:  5 * time.Second,
+		WriteTimeout: 180 * time.Second,
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, os.Kill, syscall.SIGTERM)
@@ -44,10 +46,9 @@ func main() {
 	go func() {
 		select {
 		case <-timer.C:
-			fmt.Println("shutting down by timer...")
 		case <-ctx.Done():
-			fmt.Println("shutting down by ctx...")
 		}
+		fmt.Println("shutting down...")
 		err := srv.Shutdown(context.Background())
 		if err != nil && !errors.Is(http.ErrServerClosed, err) {
 			fmt.Println("server shutdown error:", err)
