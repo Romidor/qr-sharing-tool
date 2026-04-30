@@ -42,7 +42,7 @@ reg add "%KEY_ROOT%" /v MUIVerb /t REG_SZ /d "Поделиться через QR код" /f
 
 :: Создаём подраздел command и прописываем команду
 reg add "%KEY_CMD%" /f >nul
-reg add "%KEY_CMD%" /ve /t REG_SZ /d "\"%PROGRAM_PATH%\" \"%1\"" /f
+reg add "%KEY_CMD%" /ve /t REG_SZ /d "\"%PROGRAM_PATH%\" \"%%1\"" /f
 
 echo.
 echo Готово! Пункт "Поделиться через QR код" добавлен в контекстное меню файлов.
