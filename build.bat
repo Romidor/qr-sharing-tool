@@ -1,0 +1,1 @@
+go build -o ./bin/share-file.exe -ldflags "-s -w" main.go
