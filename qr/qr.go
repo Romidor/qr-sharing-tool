@@ -9,7 +9,8 @@ import (
 func PrintAsQRCode(text string) {
 	code, err := qrcode.New(text, qrcode.Low)
 	if err != nil {
-		fmt.Println(err)
+		fmt.Println("failed to init QR code:", err)
+		return
 	}
 	bitmap := code.Bitmap()
 	sb := strings.Builder{}
