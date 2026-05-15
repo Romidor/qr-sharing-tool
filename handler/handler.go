@@ -2,11 +2,9 @@ package handler
 
 import (
 	"fmt"
-	"io"
 	"math/rand/v2"
 	"net/http"
 	"os"
-	"path/filepath"
 	"strings"
 )
 
@@ -20,19 +18,14 @@ func CreateHandler(fileToShare, shortPath string) http.Handler {
 			return
 		}
 		defer file.Close()
-		bytes, err := io.ReadAll(file)
+		stats, err := file.Stat()
 		if err != nil {
-			fmt.Printf("failed to read file %s: %v\n", fileToShare, err)
+			fmt.Printf("failed to stat file %s: %v\n", fileToShare, err)
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
-		w.Header().Add("Content-Disposition", "attachment; filename=\""+filepath.Base(fileToShare)+"\"")
-		w.WriteHeader(http.StatusOK)
-		written, err := w.Write(bytes)
-		if err != nil {
-			fmt.Printf("failed to write file %s: (%d bytes written)\n%v\n", fileToShare, written, err)
-			fmt.Println("failed to write response:", err)
-		}
+		w.Header().Add("Content-Disposition", "attachment; filename=\""+stats.Name()+"\"")
+		http.ServeContent(w, r, stats.Name(), stats.ModTime(), file)
 	}))
 
 	return mux
